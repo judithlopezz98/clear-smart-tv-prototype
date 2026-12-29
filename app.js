@@ -146,7 +146,7 @@ function setVoicePanel(state){
  if(state==="applied"){label.textContent="Language changed to German";btn.innerHTML=icon("x")+" Stop Listening";btn.dataset.action="stop"}
 }
 function startVoicePanel(){
- $("#voicePanel").hidden=false;voiceMode=true;$("#voiceModeBtn").innerHTML=icon("remote")+" Use remote instead";setVoicePanel("listening");
+ $("#voicePanel").hidden=false;voiceMode=true;$("#voiceModeBtn").innerHTML=icon("keyboard")+" Use remote instead";setVoicePanel("listening");
  voicePanelTimers.forEach(clearTimeout);voicePanelTimers=[];
  voicePanelTimers.push(setTimeout(()=>{if(!voiceMode)return;settingIndex.language=2;prefs.language="German";renderA11y();updatePlaybackUI();setVoicePanel("applied");toast("Language changed to German")},2800*speedFactor()));
 }

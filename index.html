@@ -12,106 +12,135 @@
 <main class="stage" aria-label="CLEAR Smart TV prototype">
   <div class="tv" id="tv">
     <div class="screen" id="screen">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path class="fill" d="M7 4.5v15l13-7.5z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path class="fill" d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle class="fill" cx="12" cy="7.8" r="1.15"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4M6.5 7.5v9M10 5v14M13.5 8v8M17 6v12M20.5 9.5v5"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M10.5 6l-6 6 6 6"/></symbol>
+<symbol id="i-arrows" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3L9.5 5.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></symbol>
+<symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+<symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 4L21 20H3z"/><path d="M12 10v4.5"/><circle class="fill" cx="12" cy="17.2" r="1.1"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="i-remote" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><circle cx="12" cy="8" r="2.2"/><path d="M12 5.8v.01M9.8 8h.01M14.2 8h.01M12 10.2v.01"/><path d="M10 15h4M10 18h4"/></symbol>
+<symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></symbol>
+<symbol id="i-rewind" viewBox="0 0 24 24"><path d="M4.5 9.5A8 8 0 1 1 4 14"/><path d="M4 4.5v5h5"/></symbol>
+<symbol id="i-forward" viewBox="0 0 24 24"><path d="M19.5 9.5A8 8 0 1 0 20 14"/><path d="M20 4.5v5h-5"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+<symbol id="i-captions" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M10.5 10.2a2.4 2.4 0 1 0 0 3.6M17.5 10.2a2.4 2.4 0 1 0 0 3.6"/></symbol>
+<symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 8h10a5 5 0 0 1 4.9 6l-.7 2.6a2.4 2.4 0 0 1-4.2 1.1L15.4 16H8.6L7 17.7a2.4 2.4 0 0 1-4.2-1.1L2.1 14A5 5 0 0 1 7 8z"/><path d="M7.5 11v4M5.5 13h4"/><circle class="fill" cx="15.8" cy="11.6" r="1"/><circle class="fill" cx="18.2" cy="14" r="1"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+<symbol id="i-backspace" viewBox="0 0 24 24"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></symbol>
+</defs></svg>
+
 
       <!-- HOME -->
       <section class="view active" id="view-home" aria-label="Home">
         <header class="topnav">
-          <div class="logo">CLEAR</div>
+          <button class="logo logo-btn" data-nav="home" aria-label="CLEAR, go to Home">CLEAR</button>
           <nav aria-label="Main">
             <button class="navlink active" data-nav="home">Home</button>
             <button class="navlink" data-nav="voice">Search</button>
             <button class="navlink" data-nav="mylist">My List</button>
             <button class="navlink" data-nav="accessibility">Accessibility</button>
           </nav>
-          <div class="profile"><span class="avatar" aria-hidden="true">J</span> Jamie</div>
+          <button class="profile profile-btn" data-profile aria-label="Jamie profile, open My List"><span class="avatar" aria-hidden="true">J</span> Jamie</button>
         </header>
         <div class="home-scroll" id="homeScroll">
           <div class="hero">
             <img class="hero-bg" src="assets/hero.jpg" alt="">
-            <img class="hero-poster" src="assets/poster-last-signal.jpg" alt="The Last Signal poster">
+            <button class="hero-poster-btn" id="heroPoster" aria-label="Open details for The Last Signal"><img class="hero-poster" src="assets/poster-last-signal.jpg" alt=""></button>
             <div class="hero-text">
               <p class="kicker">CLEAR ORIGINAL - FEATURED</p>
               <h1>The Last Signal</h1>
-              <p class="meta">2026 &nbsp;-&nbsp; 13+ &nbsp;-&nbsp; 1h 58m &nbsp;-&nbsp; Action thriller &nbsp; <span class="mint">Audio description &nbsp;-&nbsp; CC &nbsp;-&nbsp; SUB</span></p>
+              <p class="meta">2026 &nbsp;-&nbsp; 13+ &nbsp;-&nbsp; 1h 58m &nbsp;-&nbsp; Action thriller &nbsp; <span class="mint badges-line"><svg class="icon sm" aria-hidden="true" focusable="false"><use href="#i-wave"></use></svg> Audio description &nbsp;-&nbsp; CC &nbsp;-&nbsp; SUB</span></p>
               <p class="synopsis">A rescue pilot follows a mysterious transmission into the mountains. One signal could bring everyone home.</p>
               <div class="hero-actions">
-                <button class="btn primary" id="heroPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg> Play</button>
-                <button class="btn ghost" id="heroInfo">More Info</button>
-                <button class="btn ghost" id="heroList">+ My List</button>
+                <button class="btn primary" id="heroPlay"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-play"></use></svg> Play</button>
+                <button class="btn ghost" id="heroInfo"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-info"></use></svg> More Info</button>
+                <button class="btn ghost" id="heroList"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg> My List</button>
               </div>
             </div>
           </div>
           <div class="home-intro">
             <div><h2>Your next great story, your way.</h2><p>Use voice to find something to watch, or browse and search with your remote.</p></div>
-            <button class="btn ghost" data-nav="voice">Voice search</button>
+            <button class="btn ghost" data-nav="voice"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-mic"></use></svg> Voice search</button>
           </div>
           <div id="rows"></div>
-          <p class="hintbar"><span class="key">Arrows</span> Move &nbsp; <span class="key">OK / Enter</span> Select &nbsp; Audio description and captions available. Adjust in Accessibility.</p>
+          <p class="hintbar"><span class="key"><svg class="icon sm" aria-hidden="true" focusable="false"><use href="#i-arrows"></use></svg></span> Move &nbsp; <span class="key">OK / Enter</span> Select &nbsp; Mouse: hover, click and scroll to browse. Audio description and captions available. Adjust in Accessibility.</p>
         </div>
       </section>
 
       <!-- MY LIST -->
       <section class="view" id="view-mylist" aria-label="My List">
-        <header class="topnav"><div class="logo">CLEAR</div>
+        <header class="topnav"><button class="logo logo-btn" data-nav="home" aria-label="CLEAR, go to Home">CLEAR</button>
           <nav aria-label="Main"><button class="navlink" data-nav="home">Home</button><button class="navlink" data-nav="voice">Search</button><button class="navlink active" data-nav="mylist">My List</button><button class="navlink" data-nav="accessibility">Accessibility</button></nav>
-          <div class="profile"><span class="avatar" aria-hidden="true">J</span> Jamie</div></header>
+          <button class="profile profile-btn" data-profile aria-label="Jamie profile, open My List"><span class="avatar" aria-hidden="true">J</span> Jamie</button></header>
         <div class="page"><h1>My List</h1><p class="sub">Titles you saved to watch later.</p><div class="grid" id="myListGrid"></div><p class="empty" id="myListEmpty">Your list is empty. Add a title from Home and it will appear here.</p>
-        <button class="btn ghost" data-nav="home">Back to Home</button></div>
+        <button class="btn ghost" data-nav="home"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-arrow-left"></use></svg> Back to Home</button></div>
       </section>
 
       <!-- VOICE SEARCH -->
       <section class="view" id="view-voice" aria-label="Voice search">
-        <header class="topnav"><div class="logo">CLEAR</div>
+        <header class="topnav"><button class="logo logo-btn" data-nav="home" aria-label="CLEAR, go to Home">CLEAR</button>
           <nav aria-label="Main"><button class="navlink" data-nav="home">Home</button><button class="navlink active" data-nav="voice">Search</button><button class="navlink" data-nav="mylist">My List</button><button class="navlink" data-nav="accessibility">Accessibility</button></nav>
-          <div class="profile"><span class="avatar" aria-hidden="true">J</span> Jamie</div></header>
+          <button class="profile profile-btn" data-profile aria-label="Jamie profile, open My List"><span class="avatar" aria-hidden="true">J</span> Jamie</button></header>
         <div class="voice-page">
           <h1>What would you like to watch?</h1>
           <p class="sub center">Search by title, genre or accessibility feature.</p>
           <div class="mic-row">
-            <button class="mic" id="micBtn" aria-label="Start voice search"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+            <button class="mic" id="micBtn" aria-label="Start voice search"><svg class="icon mic-icon" aria-hidden="true" focusable="false"><use href="#i-mic"></use></svg></button>
             <div><p class="listening" id="voiceStateLabel">Listening...</p><div class="wave" id="wave" aria-hidden="true"></div></div>
           </div>
           <p class="transcript" id="transcript" aria-live="polite">"Find action movies with audio description."</p>
           <p class="sub center">Your words appear here. You can stop speaking when you are done.</p>
           <div class="row-actions center">
-            <button class="btn ghost" id="voiceCancel">Cancel</button>
-            <button class="btn ghost" id="keyboardBtn">Use remote keyboard</button>
-            <button class="btn ghost" id="realMicBtn">Use microphone</button>
+            <button class="btn ghost" id="voiceCancel"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-x"></use></svg> Cancel</button>
+            <button class="btn ghost" id="keyboardBtn"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-keyboard"></use></svg> Use remote keyboard</button>
+            <button class="btn ghost" id="realMicBtn"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-mic"></use></svg> Use microphone</button>
           </div>
           <div class="keyboard" id="keyboard" hidden>
             <label for="searchInput">Search titles</label>
             <input id="searchInput" type="text" placeholder="Type a title, genre or feature" autocomplete="off">
             <div class="keys" id="keys" aria-label="On-screen keyboard"></div>
-            <div class="row-actions"><button class="btn primary" id="keyboardSearch">Search</button><button class="btn ghost" id="keyboardClear">Clear</button><button class="btn ghost" id="keyboardClose">Close keyboard</button></div>
+            <div class="row-actions"><button class="btn primary" id="keyboardSearch"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-search"></use></svg> Search</button><button class="btn ghost" id="keyboardClear"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-x"></use></svg> Clear</button><button class="btn ghost" id="keyboardClose"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-x"></use></svg> Close keyboard</button></div>
           </div>
           <p class="status-label">VOICE SEARCH STATUS</p>
           <div class="status-cards" id="statusCards">
-            <button class="status-card" data-state="idle"><strong>Idle</strong><span>OK to start</span></button>
-            <button class="status-card active" data-state="listening"><strong>Listening</strong><span>Speak naturally</span></button>
-            <button class="status-card" data-state="processing"><strong>Processing</strong><span>Finding your films</span></button>
-            <button class="status-card" data-state="success"><strong>Success</strong><span>Results ready</span></button>
-            <button class="status-card" data-state="error"><strong>Error</strong><span>Could not hear you</span><span class="mint">Retry</span></button>
+            <button class="status-card" data-state="idle"><strong><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-circle"></use></svg> Idle</strong><span>OK to start</span></button>
+            <button class="status-card active" data-state="listening"><strong><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-mic"></use></svg> Listening</strong><span>Speak naturally</span></button>
+            <button class="status-card" data-state="processing"><strong><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-sparkle"></use></svg> Processing</strong><span>Finding your films</span></button>
+            <button class="status-card" data-state="success"><strong><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-check-circle"></use></svg> Success</strong><span>Results ready</span></button>
+            <button class="status-card" data-state="error"><strong><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-warning"></use></svg> Error</strong><span>Could not hear you</span><span class="status-actions"><span class="chip mint">Retry</span><span class="chip">Cancel</span></span></button>
           </div>
-          <p class="hintbar"><span class="key">Arrows</span> Move &nbsp; <span class="key">OK</span> Select / retry &nbsp; <span class="key">Back</span> Cancel &nbsp; Voice is optional. Every action works with your remote.</p>
+          <p class="hintbar"><span class="key"><svg class="icon sm" aria-hidden="true" focusable="false"><use href="#i-arrows"></use></svg></span> Move &nbsp; <span class="key">OK</span> Select / retry &nbsp; <span class="key">Back</span> Cancel &nbsp; Voice is optional. Every action works with your remote.</p>
         </div>
       </section>
 
       <!-- RESULTS -->
       <section class="view" id="view-results" aria-label="Search results">
-        <header class="topnav"><div class="logo">CLEAR</div>
+        <header class="topnav"><button class="logo logo-btn" data-nav="home" aria-label="CLEAR, go to Home">CLEAR</button>
           <nav aria-label="Main"><button class="navlink" data-nav="home">Home</button><button class="navlink active" data-nav="voice">Search</button><button class="navlink" data-nav="mylist">My List</button><button class="navlink" data-nav="accessibility">Accessibility</button></nav>
-          <div class="profile"><span class="avatar" aria-hidden="true">J</span> Jamie</div></header>
+          <button class="profile profile-btn" data-profile aria-label="Jamie profile, open My List"><span class="avatar" aria-hidden="true">J</span> Jamie</button></header>
         <div class="page">
           <div class="results-head"><h1>Your next adventure awaits.</h1><p id="resultsCount">3 movies found</p></div>
           <p class="query" id="resultsQuery">"Find action movies with audio description."</p>
-          <p class="mint" id="resultsNote">Action &nbsp; Audio description available on all 3 movies</p>
+          <p class="mint badges-line" id="resultsNote">Action &nbsp; <svg class="icon sm" aria-hidden="true" focusable="false"><use href="#i-wave"></use></svg> Audio description available on all 3 movies</p>
           <div class="results-grid" id="resultsGrid"></div>
           <div class="row-actions">
-            <button class="btn ghost" data-nav="voice">Voice search</button>
-            <button class="btn ghost" id="editRemoteBtn">Edit with remote</button>
+            <button class="btn ghost" data-nav="voice"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-mic"></use></svg> Voice search</button>
+            <button class="btn ghost" id="editRemoteBtn"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-keyboard"></use></svg> Edit with remote</button>
             <span class="sub">Try saying "Play The Last Signal."</span>
           </div>
-          <p class="hintbar"><span class="key">Left / Right</span> Choose movie &nbsp; <span class="key">OK</span> Play selected movie &nbsp; <span class="key">Back</span> Return to search</p>
+          <p class="hintbar"><span class="key"><svg class="icon sm" aria-hidden="true" focusable="false"><use href="#i-arrow-left"></use></svg> <svg class="icon sm" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span> Choose movie &nbsp; <span class="key">OK</span> Play selected movie &nbsp; <span class="key">Back</span> Return to search</p>
         </div>
       </section>
 
@@ -120,32 +149,32 @@
         <div class="playback-bg"><img id="playbackImg" src="assets/playback-bg.jpg" alt=""></div>
         <div class="playback">
           <div class="playback-top">
-            <button class="btn ghost" id="playbackBack">Back</button>
+            <button class="btn ghost" id="playbackBack"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-arrow-left"></use></svg> Back</button>
             <div><h1 id="playbackTitle">The Last Signal</h1><p id="playbackMeta">2026 - 13+ - 1h 58m</p></div>
-            <span class="ad-badge" id="adBadge">Audio description on</span>
+            <span class="ad-badge" id="adBadge"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-wave"></use></svg> <span>Audio description on</span></span>
           </div>
           <div class="captions" id="captions">
             <p class="cue small" id="cueSmall">[radio crackles]</p>
             <p class="cue" id="cueMain">If anyone can hear this, follow the light.</p>
           </div>
           <div class="progress-row"><span id="timeNow">00:32:18</span><span id="timeLeft">1h 25m remaining</span></div>
-          <div class="progress" role="progressbar" aria-label="Playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="27" id="progressBar"><div id="progressFill"></div><div id="progressKnob"></div></div>
+          <div class="progress" tabindex="0" role="slider" aria-valuetext="32 minutes 18 seconds of 1 hour 58 minutes" aria-label="Playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="27" id="progressBar"><div id="progressFill"></div><div id="progressKnob"></div></div>
           <div class="playback-controls">
-            <button class="btn primary" id="voiceModeBtn">Use Voice Control instead</button>
+            <button class="btn primary" id="voiceModeBtn"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-mic"></use></svg> Use Voice Control instead</button>
             <span class="divider" aria-hidden="true"></span>
-            <button class="btn ghost" id="rewBtn">Rewind 10 sec</button>
-            <button class="btn ghost" id="playPauseBtn">Play</button>
-            <button class="btn ghost" id="fwdBtn">Forward 10 sec</button>
+            <button class="btn ghost" id="rewBtn"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-rewind"></use></svg> Rewind 10 sec</button>
+            <button class="btn ghost" id="playPauseBtn"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-play"></use></svg> Play</button>
+            <button class="btn ghost" id="fwdBtn"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-forward"></use></svg> Forward 10 sec</button>
             <span class="sub">OK to pause / play</span>
           </div>
           <p class="voice-hint">Voice, if you prefer: "Pause" - "Turn captions on" - "Rewind 10 seconds"</p>
           <div class="selectors" id="selectors"></div>
-          <p class="hintbar"><span class="key">Arrows</span> Move between controls &nbsp; <span class="key">OK</span> Select / change setting &nbsp; <span class="key">Back</span> Return to results</p>
-          <div class="voice-panel" id="voicePanel" hidden>
-            <button class="btn ghost" id="voicePanelBtn">Stop Listening</button>
+          <p class="hintbar"><span class="key"><svg class="icon sm" aria-hidden="true" focusable="false"><use href="#i-arrows"></use></svg></span> Move between controls &nbsp; <span class="key">OK</span> Select / change setting &nbsp; <span class="key">Back</span> Return to results</p>
+          <div class="voice-panel" id="voicePanel" hidden aria-label="Voice control panel">
+            <button class="btn ghost" id="voicePanelBtn"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-x"></use></svg> Stop Listening</button>
             <div class="voice-status"><p class="status-label">VOICE INTERACTION STATUS</p>
-              <div class="voice-status-row"><span class="voice-orb" id="voiceOrb" aria-hidden="true"></span><div><p id="voicePanelState">Listening...</p><div class="wave small" aria-hidden="true"></div></div></div></div>
-            <div class="transcription"><p class="status-label">LIVE TRANSCRIPTION</p><p class="mint" id="voicePanelTranscript">"Change Language to German"</p><p class="sub">Your speech is transcribed in real time. Your command will be processed when you finish speaking.</p>
+              <div class="voice-status-row"><span class="voice-orb" id="voiceOrb" aria-hidden="true"><svg class="icon orb-icon" aria-hidden="true" focusable="false"><use href="#i-mic"></use></svg></span><div><p id="voicePanelState" aria-live="polite">Listening...</p><div class="wave small" aria-hidden="true"></div></div></div></div>
+            <div class="transcription"><p class="status-label">LIVE TRANSCRIPTION</p><p class="mint" id="voicePanelTranscript" aria-live="polite">"Change Language to German"</p><p class="sub">Your speech is transcribed in real time. Your command will be processed when you finish speaking.</p>
             <button class="linklike" id="voiceErrorBtn">Hear an error example</button></div>
           </div>
         </div>
@@ -153,35 +182,36 @@
 
       <!-- ACCESSIBILITY -->
       <section class="view" id="view-accessibility" aria-label="Accessibility settings">
-        <header class="topnav"><div class="logo">CLEAR</div>
+        <header class="topnav"><button class="logo logo-btn" data-nav="home" aria-label="CLEAR, go to Home">CLEAR</button>
           <nav aria-label="Main"><button class="navlink" data-nav="home">Home</button><button class="navlink" data-nav="voice">Search</button><button class="navlink" data-nav="mylist">My List</button><button class="navlink active" data-nav="accessibility">Accessibility</button></nav>
-          <div class="profile"><span class="avatar" aria-hidden="true">J</span> Jamie</div></header>
+          <button class="profile profile-btn" data-profile aria-label="Jamie profile, open My List"><span class="avatar" aria-hidden="true">J</span> Jamie</button></header>
         <div class="page">
           <div class="results-head"><div><h1>Accessibility</h1><p class="sub">Personalise your viewing experience.</p></div>
-          <button class="btn ghost" data-nav="home">Back</button></div>
+          <button class="btn ghost" data-nav="home"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-arrow-left"></use></svg> Back</button></div>
           <div class="a11y-grid" id="a11yGrid"></div>
-          <div class="a11y-foot"><p>All essential actions remain available using your remote.</p>
-          <button class="btn primary" id="savePrefs">Save Preferences</button></div>
+          <div class="a11y-foot"><p class="badges-line"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-info"></use></svg> All essential actions remain available using your remote.</p>
+          <button class="btn primary" id="savePrefs"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-check"></use></svg> Save Preferences</button></div>
         </div>
       </section>
 
       <!-- DETAIL -->
       <div class="overlay" id="detailOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
-        <div class="detail-card">
+        <div class="detail-card" aria-describedby="detailText">
           <img id="detailImg" src="assets/orig-0.jpg" alt="">
           <div><p class="kicker" id="detailKicker">CLEAR</p><h2 id="detailTitle">The Last Signal</h2>
           <p class="meta" id="detailMeta"></p><p id="detailText"></p>
           <p class="mint" id="detailBadges"></p>
-          <div class="row-actions"><button class="btn primary" id="detailPlay">Play</button>
-          <button class="btn ghost" id="detailList">Add to My List</button>
-          <button class="btn ghost" id="detailClose">Close</button></div></div>
+          <div class="row-actions"><button class="btn primary" id="detailPlay"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-play"></use></svg> Play</button>
+          <button class="btn ghost" id="detailList"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg> Add to My List</button>
+          <button class="btn ghost" id="detailClose"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-x"></use></svg> Close</button></div></div>
         </div>
       </div>
 
       <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+      <p class="sr-only" id="srAnnouncer" role="status" aria-live="polite"></p>
     </div>
   </div>
-  <p class="caption">CLEAR Smart TV prototype - use arrow keys and Enter like a TV remote</p>
+  <p class="caption">CLEAR Smart TV prototype - use your mouse, or arrow keys and Enter like a TV remote</p>
 </main>
 <script src="app.js"></script>
 </body>

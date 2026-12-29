@@ -8,6 +8,8 @@ Open `index.html` or the GitHub Pages demo. The TV screen is 1920x1080 and scale
 
 - Home with featured title, content rows, genre cards and My List
 - Remote-style navigation with arrow keys, Enter to select, Escape or Backspace to go back
+- Full mouse support for the web demo: hover mirrors the remote focus, click anything, scroll or drag long pages, and click or drag the playback progress bar to seek
+- Screen reader support: labelled controls, aria-current navigation, switches and radios, live announcements for view, voice, results and setting changes, and a focus trap in the title dialog
 - Voice search simulation with listening, processing, success and error states, plus an on-screen remote keyboard and optional real microphone recognition where the browser supports it
 - Search results with audio description badges
 - Playback with play, pause, rewind and forward 10 seconds, captions and working settings for subtitles, captions, audio description, language and text size

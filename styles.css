@@ -210,3 +210,6 @@ input{cursor:text}
 .voice-orb.error .orb-icon{stroke:#5c1a14}
 .keys button .icon{width:23px;height:23px}
 #detailBadges{display:flex;align-items:center;gap:9px}
+
+/* Playback transport icons: thin outline like original design */
+#rewBtn .icon,#fwdBtn .icon,#playPauseBtn .icon{stroke-width:1.35;width:27px;height:27px}

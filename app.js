@@ -89,6 +89,7 @@ let prefs={highContrast:true,textSize:"Large",reduceClutter:true,clearFocus:true
 try{Object.assign(prefs,JSON.parse(localStorage.getItem("clear-prefs")||"{}"))}catch(e){}
 let myList=[]; try{myList=JSON.parse(localStorage.getItem("clear-mylist")||"[]")}catch(e){}
 let currentView="home", previousView="home", currentMovie=byId("last-signal");
+let navStack=[];
 let toastTimer=null,lastInput="remote",currentScale=1,lastOpener=null;
 function announce(msg){const a=$("#srAnnouncer");if(!a)return;a.textContent="";setTimeout(()=>a.textContent=msg,40)}
 function speakEnglish(msg){
@@ -161,7 +162,10 @@ function renderMyList(){
 function toggleList(m){if(myList.includes(m.id)){myList=myList.filter(x=>x!==m.id);toast(m.title+" removed from My List")}else{myList.push(m.id);toast(m.title+" added to My List")}saveList();renderMyList();syncDetailList()}
 const VIEW_FOCUS={home:"#heroPlay",mylist:"#myListGrid [data-movie], #view-mylist .page .btn",voice:"#micBtn",results:"#resultsGrid .result-card",playback:"#playPauseBtn",accessibility:"#a11yGrid .setting, #savePrefs"};
 const VIEW_NAMES={home:"Home",mylist:"My List",voice:"Voice search",results:"Search results",playback:"Playback",accessibility:"Accessibility settings"};
-function showView(name){
+function pushNav(){navStack.push({view:currentView,detail:$("#detailOverlay").hidden?null:currentMovie.id});if(navStack.length>30)navStack.shift()}
+function showView(name,fromBack){
+ if(!fromBack&&name!==currentView)pushNav();
+ if(name!==currentView)$("#detailOverlay").hidden=true;
  previousView=currentView;currentView=name;
  $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
  $$(".navlink").forEach(b=>{const on=b.dataset.nav===name||(name==="results"&&b.dataset.nav==="voice");b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
@@ -171,10 +175,19 @@ function showView(name){
  if(name==="voice")startVoiceSimulation();
  if(name!=="playback")pausePlayback();
 }
-function openDetail(m){currentMovie=m;lastOpener=document.activeElement;$("#detailImg").src=m.img;$("#detailImg").alt=m.title+" artwork";$("#detailTitle").textContent=m.title;$("#detailMeta").textContent=m.meta+" · "+m.genre;$("#detailText").textContent=m.text;$("#detailBadges").innerHTML=badgesHTML(m.badges);syncDetailList();$("#detailOverlay").hidden=false;setTimeout(()=>$("#detailPlay").focus(),30)}
+function openDetail(m){pushNav();currentMovie=m;lastOpener=document.activeElement;$("#detailImg").src=m.img;$("#detailImg").alt=m.title+" artwork";$("#detailTitle").textContent=m.title;$("#detailMeta").textContent=m.meta+" · "+m.genre;$("#detailText").textContent=m.text;$("#detailBadges").innerHTML=badgesHTML(m.badges);syncDetailList();$("#detailOverlay").hidden=false;setTimeout(()=>$("#detailPlay").focus(),30)}
 function syncDetailList(){$("#detailList").innerHTML=myList.includes(currentMovie.id)?icon("x")+" Remove from My List":icon("plus")+" Add to My List"}
-function closeDetail(){$("#detailOverlay").hidden=true;if(lastOpener&&document.contains(lastOpener))lastOpener.focus({preventScroll:true})}
-function playMovie(m){currentMovie=m;$("#playbackTitle").textContent=m.title;$("#playbackMeta").textContent=m.meta;$("#playbackImg").src=m.id==="last-signal"?"assets/playback-last-signal.jpg":m.img;closeDetail();showView("playback");updatePlaybackUI()}
+function closeDetail(){goBack()}
+function goBack(){
+ const prev=navStack.pop();
+ clearVoiceTimers();
+ if(!prev){$("#detailOverlay").hidden=true;if(currentView!=="home")showView("home",true);return}
+ pausePlayback();
+ if(prev.view!==currentView)showView(prev.view,true);
+ if(prev.detail){currentMovie=byId(prev.detail);const m=currentMovie;$("#detailImg").src=m.img;$("#detailImg").alt=m.title+" artwork";$("#detailTitle").textContent=m.title;$("#detailMeta").textContent=m.meta+" · "+m.genre;$("#detailText").textContent=m.text;$("#detailBadges").innerHTML=badgesHTML(m.badges);syncDetailList();$("#detailOverlay").hidden=false;setTimeout(()=>$("#detailPlay").focus(),30)}
+ else{$("#detailOverlay").hidden=true;if(lastOpener&&document.contains(lastOpener)&&prev.view===currentView)lastOpener.focus({preventScroll:true})}
+}
+function playMovie(m){pushNav();currentMovie=m;$("#playbackTitle").textContent=m.title;$("#playbackMeta").textContent=m.meta;$("#playbackImg").src=m.id==="last-signal"?"assets/playback-last-signal.jpg":m.img;$("#detailOverlay").hidden=true;showView("playback",true);updatePlaybackUI()}
 /* Results */
 function showResults(list,query,note){
  if(!list.length)list=MOVIES.slice(0,3);
@@ -317,9 +330,7 @@ document.addEventListener("keydown",e=>{
  if(!$("#detailOverlay").hidden&&e.key==="Tab"){const els=focusables();if(els.length){const i=els.indexOf(document.activeElement);e.preventDefault();els[(i+(e.shiftKey?-1:1)+els.length)%els.length].focus()}return}
  if(document.activeElement===$("#progressBar")&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();playSeconds=Math.max(0,Math.min(DURATION,playSeconds+(e.key==="ArrowRight"?10:-10)));updatePlaybackUI();announce("Playback position "+fmt(playSeconds));return}
  if(e.key==="Escape"||e.key==="Backspace"&&document.activeElement.tagName!=="INPUT"){
-   if(!$("#detailOverlay").hidden){closeDetail();return}
-   if(currentView==="playback"){pausePlayback();showView("results");return}
-   if(currentView!=="home"){clearVoiceTimers();showView("home");return}
+   goBack();return
  }
  if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&document.activeElement.closest&&document.activeElement.closest("#rows .cards")){
    const cards=$$(".card,.genre-card",document.activeElement.closest(".cards"));
@@ -388,7 +399,8 @@ function init(){
  $$(".navlink").forEach(b=>{if(b.dataset.nav==="home"&&b.closest("#view-home"))b.setAttribute("aria-current","page")});
  $$("#statusCards .status-card").forEach(c=>c.setAttribute("aria-pressed",c.classList.contains("active")));
  $("#micBtn").setAttribute("aria-pressed","false");
- $$("[data-nav]").forEach(b=>b.addEventListener("click",()=>{clearVoiceTimers();showView(b.dataset.nav)}));
+ $$("[data-nav]").forEach(b=>b.addEventListener("click",()=>{clearVoiceTimers();showView(b.dataset.nav);if(b.dataset.nav==="home")navStack=[]}));
+ $$("[data-back]").forEach(b=>b.addEventListener("click",goBack));
  $("#heroPlay").addEventListener("click",()=>playMovie(byId("last-signal")));
  $("#heroInfo").addEventListener("click",()=>openDetail(byId("last-signal")));
  $("#heroList").addEventListener("click",()=>toggleList(byId("last-signal")));
@@ -396,7 +408,7 @@ function init(){
  $("#detailPlay").addEventListener("click",()=>playMovie(currentMovie));
  $("#detailList").addEventListener("click",()=>toggleList(currentMovie));
  $("#micBtn").addEventListener("click",()=>prefs.voiceControl?startVoiceSimulation():toast("Voice Control is off in Accessibility"));
- $("#voiceCancel").addEventListener("click",()=>{clearVoiceTimers();setVoiceState("idle");showView("home")});
+ $("#voiceCancel").addEventListener("click",()=>{setVoiceState("idle");goBack()});
  $$("#statusCards .status-card").forEach(c=>c.addEventListener("click",()=>{
    if(c.dataset.state==="error")voiceError();
    else if(c.dataset.state==="success")showResults(MOVIES.slice(0,3),'"Find action movies with audio description."',"Action");
@@ -416,7 +428,7 @@ function init(){
    }catch(e){voiceError()}
  });
  $("#editRemoteBtn").addEventListener("click",()=>{showView("voice");clearVoiceTimers();$("#keyboard").hidden=false;setTimeout(()=>$("#searchInput").focus(),60)});
- $("#playbackBack").addEventListener("click",()=>{pausePlayback();showView("results")});
+ $("#playbackBack").addEventListener("click",goBack);
  $("#playPauseBtn").addEventListener("click",togglePlay);
  $("#rewBtn").addEventListener("click",()=>{playSeconds=Math.max(0,playSeconds-10);updatePlaybackUI()});
  $("#fwdBtn").addEventListener("click",()=>{playSeconds=Math.min(DURATION,playSeconds+10);updatePlaybackUI()});

@@ -244,3 +244,6 @@ input{cursor:text}
 .hero::after{background:linear-gradient(90deg,rgba(4,10,15,.97) 0%,rgba(4,10,15,.93) 42%,rgba(4,10,15,.62) 64%,rgba(4,10,15,.18) 86%,rgba(4,10,15,0) 100%)}
 .hero .meta{color:#eef6f3}
 .hero .badges-line{color:#8ff5dc;font-weight:650}
+
+.home-scroll{padding-bottom:72px}
+#rows{padding-bottom:48px}

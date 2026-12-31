@@ -123,9 +123,12 @@ function syncRow(row){
 }
 function scrollRow(row,dir){
  const scroller=$(".cards",row);
- const page=scroller.clientWidth;
+ const cards=$$(".card,.genre-wrap",scroller);
+ const step=cards.length>4?cards[4].offsetLeft-cards[0].offsetLeft:scroller.clientWidth;
+ const max=scroller.scrollWidth-scroller.clientWidth;
+ const target=Math.max(0,Math.min(max,Math.round((scroller.scrollLeft+dir*step)/step)*step));
  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
- scroller.scrollBy({left:dir*page,behavior:reduce?"auto":"smooth"});
+ scroller.scrollTo({left:target,behavior:reduce?"auto":"smooth"});
  setTimeout(()=>syncRow(row),reduce?30:450);
 }
 function renderRows(){
@@ -141,6 +144,7 @@ function renderRows(){
   scroller.addEventListener("scroll",()=>syncRow(row),{passive:true});
   $$(".row-arrow",row).forEach(btn=>btn.addEventListener("click",()=>scrollRow(row,+btn.dataset.rowDir)));
   $$(".card,.genre-card",row).forEach(card=>card.addEventListener("focus",()=>{
+   if(lastInput==="mouse")return;
    card.scrollIntoView({block:"nearest",inline:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
    setTimeout(()=>syncRow(row),350);
   }));

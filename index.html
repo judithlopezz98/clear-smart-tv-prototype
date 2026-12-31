@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CLEAR Smart TV - Accessible Streaming Prototype</title>
+<title>CLEAR Smart TV · Accessible Streaming Prototype</title>
 <meta name="description" content="CLEAR accessible Smart TV streaming prototype with voice search, remote navigation and accessibility preferences.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="styles.css">
@@ -31,6 +31,7 @@
 <symbol id="i-forward" viewBox="0 0 24 24"><path d="M19.6 12a7.6 7.6 0 1 1-2.5-5.7"/><path d="M19.8 3.9v4.2h-4.2"/></symbol>
 <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M7.2 9.8l4.8 4.8 4.8-4.8"/></symbol>
 <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9.8 7.2l4.8 4.8-4.8 4.8"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M14.2 7.2L9.4 12l4.8 4.8"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12Q12 5.9 21.2 12Q12 18.1 2.8 12z"/><circle cx="12" cy="12" r="2.7"/></symbol>
 <symbol id="i-captions" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M6.6 10.3h3.8M13.6 10.3h3.8M6.6 14h6.8"/></symbol>
 <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7.2 8.2h9.6a4.6 4.6 0 0 1 4.5 5.5l-.6 2.3a2.2 2.2 0 0 1-3.8 1l-1.4-1.5H8.5L7.1 17a2.2 2.2 0 0 1-3.8-1l-.6-2.3A4.6 4.6 0 0 1 7.2 8.2z"/><path d="M7.6 11.2v3.6M5.8 13h3.6"/><circle class="fill" cx="15.7" cy="11.7" r=".85"/><circle class="fill" cx="17.9" cy="13.9" r=".85"/></symbol>
@@ -54,12 +55,12 @@
         </header>
         <div class="home-scroll" id="homeScroll">
           <div class="hero">
-            <img class="hero-bg" src="assets/hero.jpg" alt="">
+            <img class="hero-bg" src="assets/hero-last-signal.jpg" alt="">
             <button class="hero-poster-btn" id="heroPoster" aria-label="Open details for The Last Signal"><img class="hero-poster" src="assets/poster-last-signal.jpg" alt=""></button>
             <div class="hero-text">
-              <p class="kicker">CLEAR ORIGINAL - FEATURED</p>
+              <p class="kicker">CLEAR ORIGINAL · FEATURED</p>
               <h1>The Last Signal</h1>
-              <p class="meta">2026 &nbsp;-&nbsp; 13+ &nbsp;-&nbsp; 1h 58m &nbsp;-&nbsp; Action thriller &nbsp; <span class="mint badges-line"><svg class="icon sm" aria-hidden="true" focusable="false"><use href="#i-wave"></use></svg> Audio description &nbsp;-&nbsp; CC &nbsp;-&nbsp; SUB</span></p>
+              <p class="meta">2026 &nbsp;·&nbsp; 13+ &nbsp;·&nbsp; 1h 58m &nbsp;·&nbsp; Action thriller &nbsp; <span class="mint badges-line"><svg class="icon sm" aria-hidden="true" focusable="false"><use href="#i-wave"></use></svg> Audio description &nbsp;·&nbsp; CC &nbsp;·&nbsp; SUB</span></p>
               <p class="synopsis">A rescue pilot follows a mysterious transmission into the mountains. One signal could bring everyone home.</p>
               <div class="hero-actions">
                 <button class="btn primary" id="heroPlay"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-play"></use></svg> Play</button>
@@ -144,11 +145,11 @@
 
       <!-- PLAYBACK -->
       <section class="view" id="view-playback" aria-label="Playback">
-        <div class="playback-bg"><img id="playbackImg" src="assets/playback-bg.jpg" alt=""></div>
+        <div class="playback-bg"><img id="playbackImg" src="assets/playback-last-signal.jpg" alt=""></div>
         <div class="playback">
           <div class="playback-top">
             <button class="btn ghost" id="playbackBack"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-arrow-left"></use></svg> Back</button>
-            <div><h1 id="playbackTitle">The Last Signal</h1><p id="playbackMeta">2026 - 13+ - 1h 58m</p></div>
+            <div><h1 id="playbackTitle">The Last Signal</h1><p id="playbackMeta">2026 · 13+ · 1h 58m</p></div>
             <span class="ad-badge" id="adBadge"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-wave"></use></svg> <span>Audio description on</span></span>
           </div>
           <div class="captions" id="captions">
@@ -165,7 +166,7 @@
             <button class="btn ghost" id="fwdBtn"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-forward"></use></svg> Forward 10 sec</button>
             <span class="sub">OK to pause / play</span>
           </div>
-          <p class="voice-hint">Voice, if you prefer: "Pause" - "Turn captions on" - "Rewind 10 seconds"</p>
+          <p class="voice-hint">Voice, if you prefer: "Pause" · "Turn captions on" · "Rewind 10 seconds"</p>
           <div class="selectors" id="selectors"></div>
           <p class="hintbar"><span class="key arrows-key" aria-hidden="true">&#8593; &#8595; &#8592; &#8594;</span> Move between controls &nbsp; <span class="key">OK</span> Select / change setting &nbsp; <span class="key">Back</span> Return to results</p>
           <div class="voice-panel" id="voicePanel" hidden aria-label="Voice control panel">
@@ -195,7 +196,7 @@
       <!-- DETAIL -->
       <div class="overlay" id="detailOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
         <div class="detail-card" aria-describedby="detailText">
-          <img id="detailImg" src="assets/orig-0.jpg" alt="">
+          <img id="detailImg" src="assets/last-signal.jpg" alt="">
           <div><p class="kicker" id="detailKicker">CLEAR</p><h2 id="detailTitle">The Last Signal</h2>
           <p class="meta" id="detailMeta"></p><p id="detailText"></p>
           <p class="mint" id="detailBadges"></p>
@@ -209,7 +210,7 @@
       <p class="sr-only" id="srAnnouncer" role="status" aria-live="polite"></p>
     </div>
   </div>
-  <p class="caption">CLEAR Smart TV prototype - use your mouse, or arrow keys and Enter like a TV remote</p>
+  <p class="caption">CLEAR Smart TV prototype · use your mouse, or arrow keys and Enter like a TV remote</p>
 </main>
 <script src="app.js"></script>
 </body>

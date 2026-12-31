@@ -1,54 +1,151 @@
 "use strict";
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const MOVIES=[
- {id:"last-signal",title:"The Last Signal",img:"assets/orig-0.jpg",meta:"2026 - 13+ - 1h 58m",genre:"Action",badges:"Audio description - CC - SUB",text:"A rescue pilot follows a mysterious transmission into the mountains. One signal could bring everyone home."},
- {id:"midnight-tide",title:"Midnight Tide",img:"assets/orig-1.jpg",meta:"2025 - 13+ - 1h 46m",genre:"Action",badges:"Audio description - CC",text:"A lighthouse keeper and a ferry captain race a storm to reach a stranded crew."},
- {id:"beyond-orbit",title:"Beyond Orbit",img:"assets/orig-2.jpg",meta:"2026 - 13+ - 2h 04m",genre:"Action",badges:"Audio description - CC",text:"An astronaut must choose between the mission and the crew waiting below."},
- {id:"wild-passage",title:"Wild Passage",img:"assets/orig-3.jpg",meta:"2025 - 12+ - 1h 52m",genre:"Adventure",badges:"Audio description",text:"A mountain guide leads strangers across an ancient stone bridge."},
- {id:"interstellar",title:"Interstellar",img:"assets/cont-0.jpg",meta:"2014 - 12+ - 2h 49m",genre:"Sci-Fi",badges:"Audio description - CC - SUB",text:"Explorers travel through a wormhole to find humanity a new home."},
- {id:"severance",title:"Severance",img:"assets/cont-1.jpg",meta:"Series - 16+ - 2 seasons",genre:"Drama",badges:"Audio description - CC - SUB",text:"Work memories and life memories are surgically divided."},
- {id:"martian",title:"The Martian",img:"assets/cont-2.jpg",meta:"2015 - 12+ - 2h 24m",genre:"Sci-Fi",badges:"Audio description - CC - SUB",text:"Stranded on Mars, one botanist engineers his survival."},
- {id:"last-of-us",title:"The Last of Us",img:"assets/cont-3.jpg",meta:"Series - 18+ - 2 seasons",genre:"Drama",badges:"Audio description - CC - SUB",text:"A smuggler escorts a teenager across a changed America."},
- {id:"bear",title:"The Bear",img:"assets/series-0.jpg",meta:"Series - 16+ - 3 seasons",genre:"Comedy",badges:"Audio description",text:"A fine-dining chef inherits a chaotic sandwich shop."},
- {id:"dark",title:"Dark",img:"assets/series-1.jpg",meta:"Series - 16+ - 3 seasons",genre:"Sci-Fi",badges:"Audio description",text:"Two children vanish and four families unravel across time."},
- {id:"crown",title:"The Crown",img:"assets/series-2.jpg",meta:"Series - 13+ - 6 seasons",genre:"Drama",badges:"Audio description - CC - SUB",text:"The reign and private life of Queen Elizabeth II."},
- {id:"black-mirror",title:"Black Mirror",img:"assets/series-3.jpg",meta:"Series - 18+ - 7 seasons",genre:"Sci-Fi",badges:"Audio description",text:"Standalone stories about technology and its discontents."},
- {id:"wild-robot",title:"The Wild Robot",img:"assets/family-0.jpg",meta:"2024 - 7+ - 1h 42m",genre:"Family",badges:"Audio description",text:"A robot learns to survive, and to care, on a wild island."},
- {id:"inside-out",title:"Inside Out 2",img:"assets/family-1.jpg",meta:"2024 - 7+ - 1h 37m",genre:"Family",badges:"Audio description - CC - SUB",text:"New emotions move into headquarters."},
- {id:"coco",title:"Coco",img:"assets/family-2.jpg",meta:"2017 - 7+ - 1h 45m",genre:"Family",badges:"Audio description - CC - SUB",text:"A young musician journeys to the Land of the Dead."},
- {id:"bluey",title:"Bluey",img:"assets/family-3.jpg",meta:"Series - All ages",genre:"Family",badges:"Audio description - CC - SUB",text:"Everyday family play, seen through a puppy's eyes."},
- {id:"our-planet",title:"Our Planet",img:"assets/recent-0.jpg",meta:"Documentary - All ages",genre:"Docuseries",badges:"Audio description - CC - SUB",text:"The natural world in extraordinary detail."},
- {id:"planet-earth",title:"Planet Earth II",img:"assets/recent-1.jpg",meta:"Documentary - All ages",genre:"Docuseries",badges:"Audio description - CC - SUB",text:"Islands, mountains, jungles and cities of the animal world."},
- {id:"beautiful-day",title:"A Beautiful Day in the Neighborhood",img:"assets/recent-2.jpg",meta:"2019 - 7+ - 1h 49m",genre:"Drama",badges:"Audio description",text:"A journalist profiles a beloved television neighbour."},
- {id:"queens-gambit",title:"The Queen's Gambit",img:"assets/recent-3.jpg",meta:"Series - 16+ - 1 season",genre:"Drama",badges:"Audio description - CC - SUB",text:"A chess prodigy rises through a male-dominated world."}
+ {id:"last-signal",title:"The Last Signal",img:"assets/last-signal.jpg",meta:"2026 · 13+ · 1h 58m",genre:"Action",badges:"Audio description · CC · SUB",text:"A rescue pilot follows a mysterious transmission into the mountains. One signal could bring everyone home."},
+ {id:"midnight-tide",title:"Midnight Tide",img:"assets/midnight-tide.jpg",meta:"2025 · 13+ · 1h 46m",genre:"Action",badges:"Audio description · CC",text:"A lighthouse keeper and a ferry captain race a storm to reach a stranded crew."},
+ {id:"beyond-orbit",title:"Beyond Orbit",img:"assets/beyond-orbit.jpg",meta:"2026 · 13+ · 2h 04m",genre:"Sci-Fi",badges:"Audio description · CC",text:"An astronaut must choose between the mission and the crew waiting below."},
+ {id:"wild-passage",title:"Wild Passage",img:"assets/wild-passage.jpg",meta:"2025 · 12+ · 1h 52m",genre:"Adventure",badges:"Audio description",text:"A mountain guide leads strangers across an ancient stone bridge."},
+ {id:"glass-harbor",title:"Glass Harbor",img:"assets/glass-harbor.jpg",meta:"2026 · 12+ · 1h 49m",genre:"Drama",badges:"Audio description · CC",text:"Two estranged sisters inherit a fogbound ferry and one last crossing."},
+ {id:"ember-city",title:"Ember City",img:"assets/ember-city.jpg",meta:"2025 · 16+ · 2h 01m",genre:"Thriller",badges:"Audio description · CC · SUB",text:"A night courier carries a package everyone in the city wants."},
+ {id:"silent-valley",title:"The Silent Valley",img:"assets/silent-valley.jpg",meta:"2026 · 12+ · 1h 55m",genre:"Drama",badges:"Audio description",text:"A sound recordist returns to the valley that changed her family."},
+ {id:"paper-moon",title:"Paper Moon",img:"assets/paper-moon.jpg",meta:"2025 · 7+ · 1h 38m",genre:"Family",badges:"Audio description · CC",text:"A young astronomer builds a telescope to say goodbye to her grandfather."},
+ {id:"north-light",title:"North Light",img:"assets/north-light.jpg",meta:"2026 · 12+ · 1h 51m",genre:"Adventure",badges:"Audio description · CC · SUB",text:"A sled team races the aurora to reach a cut-off research station."},
+ {id:"deep-current",title:"Deep Current",img:"assets/deep-current.jpg",meta:"2025 · 13+ · 1h 57m",genre:"Thriller",badges:"Audio description · CC",text:"A freediver finds a wreck that was never meant to be found."},
+ {id:"golden-hour",title:"Golden Hour",img:"assets/golden-hour.jpg",meta:"2026 · 12+ · 1h 44m",genre:"Romance",badges:"Audio description",text:"Two photographers keep meeting at the same desert overlook."},
+ {id:"winter-orchard",title:"Winter Orchard",img:"assets/winter-orchard.jpg",meta:"2025 · 12+ · 1h 50m",genre:"Drama",badges:"Audio description · CC · SUB",text:"A cider maker fights to save the family orchard through one hard winter."},
+ {id:"interstellar",title:"Interstellar",img:"assets/interstellar.jpg",meta:"2014 · 12+ · 2h 49m",genre:"Sci-Fi",badges:"Audio description · CC · SUB",text:"Explorers travel through a wormhole to find humanity a new home."},
+ {id:"severance",title:"Severance",img:"assets/severance.jpg",meta:"Series · 16+ · 2 seasons",genre:"Sci-Fi",badges:"Audio description · CC · SUB",text:"Work memories and life memories are surgically divided."},
+ {id:"martian",title:"The Martian",img:"assets/martian.jpg",meta:"2015 · 12+ · 2h 24m",genre:"Sci-Fi",badges:"Audio description · CC · SUB",text:"Stranded on Mars, one botanist engineers his survival."},
+ {id:"last-of-us",title:"The Last of Us",img:"assets/last-of-us.jpg",meta:"Series · 18+ · 2 seasons",genre:"Drama",badges:"Audio description · CC · SUB",text:"A smuggler escorts a teenager across a changed America."},
+ {id:"dune-part-two",title:"Dune: Part Two",img:"assets/dune-part-two.jpg",meta:"2024 · 12+ · 2h 46m",genre:"Sci-Fi",badges:"Audio description · CC · SUB",text:"Paul Atreides unites with the Fremen and faces a choice about revenge."},
+ {id:"oppenheimer",title:"Oppenheimer",img:"assets/oppenheimer.jpg",meta:"2023 · 15+ · 3h 00m",genre:"Drama",badges:"Audio description · CC",text:"The physicist who led the Manhattan Project faces its consequences."},
+ {id:"ted-lasso",title:"Ted Lasso",img:"assets/ted-lasso.jpg",meta:"Series · 13+ · 3 seasons",genre:"Comedy",badges:"Audio description · CC",text:"An American coach brings optimism to an English football club."},
+ {id:"fallout",title:"Fallout",img:"assets/fallout.jpg",meta:"Series · 18+ · 1 season",genre:"Sci-Fi",badges:"Audio description · CC · SUB",text:"Two centuries after the apocalypse, vault dwellers face the wasteland."},
+ {id:"shogun",title:"Shōgun",img:"assets/shogun.jpg",meta:"Series · 18+ · 1 season",genre:"Drama",badges:"Audio description · CC · SUB",text:"An English pilot washes ashore in feudal Japan."},
+ {id:"the-batman",title:"The Batman",img:"assets/the-batman.jpg",meta:"2022 · 15+ · 2h 56m",genre:"Crime",badges:"Audio description · CC",text:"A young Batman follows the Riddler's trail through Gotham."},
+ {id:"spider-verse",title:"Spider-Man: Across the Spider-Verse",img:"assets/spider-verse.jpg",meta:"2023 · 7+ · 2h 20m",genre:"Animation",badges:"Audio description · CC · SUB",text:"Miles Morales journeys across the multiverse of Spider-people."},
+ {id:"poor-things",title:"Poor Things",img:"assets/poor-things.jpg",meta:"2023 · 18+ · 2h 21m",genre:"Comedy",badges:"Audio description · CC",text:"Bella Baxter discovers the world on her own terms."},
+ {id:"bear",title:"The Bear",img:"assets/bear.jpg",meta:"Series · 16+ · 3 seasons",genre:"Comedy",badges:"Audio description",text:"A fine-dining chef inherits a chaotic sandwich shop."},
+ {id:"dark",title:"Dark",img:"assets/dark.jpg",meta:"Series · 16+ · 3 seasons",genre:"Sci-Fi",badges:"Audio description",text:"Two children vanish and four families unravel across time."},
+ {id:"crown",title:"The Crown",img:"assets/crown.jpg",meta:"Series · 13+ · 6 seasons",genre:"Drama",badges:"Audio description · CC · SUB",text:"The reign and private life of Queen Elizabeth II."},
+ {id:"black-mirror",title:"Black Mirror",img:"assets/black-mirror.jpg",meta:"Series · 18+ · 7 seasons",genre:"Sci-Fi",badges:"Audio description",text:"Standalone stories about technology and its discontents."},
+ {id:"true-detective",title:"True Detective",img:"assets/true-detective.jpg",meta:"Series · 18+ · 4 seasons",genre:"Crime",badges:"Audio description · CC",text:"Detectives chase cases that follow them home."},
+ {id:"chernobyl",title:"Chernobyl",img:"assets/chernobyl.jpg",meta:"Series · 16+ · 1 season",genre:"Drama",badges:"Audio description · CC · SUB",text:"The 1986 disaster and the people who paid to contain it."},
+ {id:"fleabag",title:"Fleabag",img:"assets/fleabag.jpg",meta:"Series · 16+ · 2 seasons",genre:"Comedy",badges:"Audio description · CC",text:"A dry-witted Londoner navigates grief, family and a priest."},
+ {id:"succession",title:"Succession",img:"assets/succession.jpg",meta:"Series · 16+ · 4 seasons",genre:"Drama",badges:"Audio description · CC",text:"A media family fights over the empire their father built."},
+ {id:"andor",title:"Andor",img:"assets/andor.jpg",meta:"Series · 13+ · 2 seasons",genre:"Sci-Fi",badges:"Audio description · CC · SUB",text:"A thief becomes a rebel in the years before the Death Star."},
+ {id:"slow-horses",title:"Slow Horses",img:"assets/slow-horses.jpg",meta:"Series · 16+ · 4 seasons",genre:"Thriller",badges:"Audio description · CC",text:"Disgraced spies are exiled to Slough House under Jackson Lamb."},
+ {id:"wednesday",title:"Wednesday",img:"assets/wednesday.jpg",meta:"Series · 13+ · 2 seasons",genre:"Comedy",badges:"Audio description · CC · SUB",text:"Wednesday Addams investigates mysteries at Nevermore Academy."},
+ {id:"the-pitt",title:"The Pitt",img:"assets/the-pitt.jpg",meta:"Series · 16+ · 1 season",genre:"Drama",badges:"Audio description · CC",text:"One shift in a Pittsburgh emergency room, hour by hour."},
+ {id:"wild-robot",title:"The Wild Robot",img:"assets/wild-robot.jpg",meta:"2024 · 7+ · 1h 42m",genre:"Animation",badges:"Audio description",text:"A robot learns to survive, and to care, on a wild island."},
+ {id:"inside-out",title:"Inside Out 2",img:"assets/inside-out.jpg",meta:"2024 · 7+ · 1h 37m",genre:"Animation",badges:"Audio description · CC · SUB",text:"New emotions move into headquarters."},
+ {id:"coco",title:"Coco",img:"assets/coco.jpg",meta:"2017 · 7+ · 1h 45m",genre:"Animation",badges:"Audio description · CC · SUB",text:"A young musician journeys to the Land of the Dead."},
+ {id:"bluey",title:"Bluey",img:"assets/bluey.jpg",meta:"Series · All ages · 3 seasons",genre:"Animation",badges:"Audio description · CC · SUB",text:"Everyday family play, seen through a puppy's eyes."},
+ {id:"paddington-2",title:"Paddington 2",img:"assets/paddington-2.jpg",meta:"2017 · All ages · 1h 43m",genre:"Family",badges:"Audio description · CC",text:"Paddington takes odd jobs to buy the perfect birthday gift."},
+ {id:"moana-2",title:"Moana 2",img:"assets/moana-2.jpg",meta:"2024 · 7+ · 1h 40m",genre:"Animation",badges:"Audio description · CC · SUB",text:"Moana sails beyond the reef on a dangerous new voyage."},
+ {id:"kung-fu-panda-4",title:"Kung Fu Panda 4",img:"assets/kung-fu-panda-4.jpg",meta:"2024 · 7+ · 1h 34m",genre:"Animation",badges:"Audio description · CC",text:"Po must find a successor while facing a shape-shifting villain."},
+ {id:"elemental",title:"Elemental",img:"assets/elemental.jpg",meta:"2023 · 7+ · 1h 41m",genre:"Animation",badges:"Audio description · CC · SUB",text:"Fire and water meet in Element City."},
+ {id:"migration",title:"Migration",img:"assets/migration.jpg",meta:"2023 · All ages · 1h 23m",genre:"Animation",badges:"Audio description · CC",text:"A duck family leaves the pond for Jamaica, via New York."},
+ {id:"wonka",title:"Wonka",img:"assets/wonka.jpg",meta:"2023 · 7+ · 1h 56m",genre:"Family",badges:"Audio description · CC · SUB",text:"A young Willy Wonka dreams of opening a chocolate shop."},
+ {id:"matilda-musical",title:"Matilda the Musical",img:"assets/matilda-musical.jpg",meta:"2022 · 7+ · 1h 57m",genre:"Family",badges:"Audio description · CC",text:"A girl with a vivid mind stands up to a fearsome headmistress."},
+ {id:"wallace-gromit",title:"Wallace & Gromit: Vengeance Most Fowl",img:"assets/wallace-gromit.jpg",meta:"2024 · 7+ · 1h 19m",genre:"Animation",badges:"Audio description · CC",text:"A smart gnome turns against Wallace, and Feathers McGraw returns."},
+ {id:"our-planet",title:"Our Planet",img:"assets/our-planet.jpg",meta:"Documentary · All ages · 2 seasons",genre:"Docuseries",badges:"Audio description · CC · SUB",text:"The natural world in extraordinary detail."},
+ {id:"planet-earth",title:"Planet Earth II",img:"assets/planet-earth.jpg",meta:"Documentary · All ages · 1 season",genre:"Docuseries",badges:"Audio description · CC · SUB",text:"Islands, mountains, jungles and cities of the animal world."},
+ {id:"beautiful-day",title:"A Beautiful Day in the Neighborhood",img:"assets/beautiful-day.jpg",meta:"2019 · 7+ · 1h 49m",genre:"Drama",badges:"Audio description",text:"A journalist profiles a beloved television neighbour."},
+ {id:"queens-gambit",title:"The Queen's Gambit",img:"assets/queens-gambit.jpg",meta:"Series · 16+ · 1 season",genre:"Drama",badges:"Audio description · CC · SUB",text:"A chess prodigy rises through a male-dominated world."},
+ {id:"conclave",title:"Conclave",img:"assets/conclave.jpg",meta:"2024 · 12+ · 2h 00m",genre:"Thriller",badges:"Audio description · CC",text:"A cardinal uncovers secrets while electing a new pope."},
+ {id:"anora",title:"Anora",img:"assets/anora.jpg",meta:"2024 · 18+ · 2h 19m",genre:"Drama",badges:"Audio description · CC · SUB",text:"A whirlwind marriage collides with a powerful family."},
+ {id:"wicked",title:"Wicked",img:"assets/wicked.jpg",meta:"2024 · 7+ · 2h 40m",genre:"Family",badges:"Audio description · CC · SUB",text:"Elphaba and Glinda forge an unlikely friendship in Oz."},
+ {id:"nosferatu",title:"Nosferatu",img:"assets/nosferatu.jpg",meta:"2024 · 16+ · 2h 12m",genre:"Terror",badges:"Audio description · CC",text:"A gothic tale of obsession between a woman and a vampire."},
+ {id:"the-substance",title:"The Substance",img:"assets/the-substance.jpg",meta:"2024 · 18+ · 2h 21m",genre:"Terror",badges:"Audio description · CC · SUB",text:"A fading star tries a serum that promises a younger self."},
+ {id:"a-complete-unknown",title:"A Complete Unknown",img:"assets/a-complete-unknown.jpg",meta:"2024 · 15+ · 2h 21m",genre:"Drama",badges:"Audio description · CC",text:"A young Bob Dylan arrives in New York and changes folk music."},
+ {id:"free-solo",title:"Free Solo",img:"assets/free-solo.jpg",meta:"Documentary · 12+ · 1h 40m",genre:"Docuseries",badges:"Audio description · CC",text:"Alex Honnold climbs El Capitan without ropes."},
+ {id:"my-octopus-teacher",title:"My Octopus Teacher",img:"assets/my-octopus-teacher.jpg",meta:"Documentary · All ages · 1h 25m",genre:"Docuseries",badges:"Audio description · CC · SUB",text:"A filmmaker befriends an octopus in a kelp forest."}
 ];
 const byId=id=>MOVIES.find(m=>m.id===id);
 const icon=(n,cls="")=>`<svg class="icon ${cls}" aria-hidden="true" focusable="false"><use href="#i-${n}"></use></svg>`;
 const badgesHTML=b=>b.replace("Audio description",icon("wave","sm")+" Audio description");
 const ROWS=[
- ["CLEAR Originals","1-4 of 12",["last-signal","midnight-tide","beyond-orbit","wild-passage"]],
- ["Continue Watching","1-4 of 12",["interstellar","severance","martian","last-of-us"]],
- ["Must-Watch Series","1-4 of 12",["bear","dark","crown","black-mirror"]],
- ["Explore by Genre","1-4 of 10",null],
- ["Family & Animation","1-4 of 12",["wild-robot","inside-out","coco","bluey"]],
- ["Recently Added","1-4 of 12",["our-planet","planet-earth","beautiful-day","queens-gambit"]]
+ ["CLEAR Originals",["last-signal","midnight-tide","beyond-orbit","wild-passage","glass-harbor","ember-city","silent-valley","paper-moon","north-light","deep-current","golden-hour","winter-orchard"]],
+ ["Continue Watching",["interstellar","severance","martian","last-of-us","dune-part-two","oppenheimer","ted-lasso","fallout","shogun","the-batman","spider-verse","poor-things"]],
+ ["Must-Watch Series",["bear","dark","crown","black-mirror","true-detective","chernobyl","fleabag","succession","andor","slow-horses","wednesday","the-pitt"]],
+ ["Explore by Genre",null],
+ ["Family & Animation",["wild-robot","inside-out","coco","bluey","paddington-2","moana-2","kung-fu-panda-4","elemental","migration","wonka","matilda-musical","wallace-gromit"]],
+ ["Recently Added",["our-planet","planet-earth","beautiful-day","queens-gambit","conclave","anora","wicked","nosferatu","the-substance","a-complete-unknown","free-solo","my-octopus-teacher"]]
 ];
-const GENRES=["Comedy","Terror","Docuseries","Reality TV"];
+const GENRES=[
+ {name:"Comedy",img:"assets/genre-comedy.jpg",picks:["ted-lasso","bear","fleabag","poor-things","wednesday","paddington-2"]},
+ {name:"Terror",img:"assets/genre-terror.jpg",picks:["nosferatu","the-substance","black-mirror","dark","last-of-us","fallout"]},
+ {name:"Docuseries",img:"assets/genre-docuseries.jpg",picks:["our-planet","planet-earth","free-solo","my-octopus-teacher"]},
+ {name:"Reality TV",img:"assets/genre-reality.jpg",picks:["bluey","bear","ted-lasso","wednesday"]},
+ {name:"Drama",img:"assets/genre-drama.jpg",picks:["crown","succession","chernobyl","shogun","anora","the-pitt"]},
+ {name:"Sci-Fi",img:"assets/genre-scifi.jpg",picks:["interstellar","dune-part-two","severance","andor","fallout","dark"]},
+ {name:"Romance",img:"assets/genre-romance.jpg",picks:["golden-hour","beautiful-day","elemental","anora","coco"]},
+ {name:"Thriller",img:"assets/genre-thriller.jpg",picks:["slow-horses","conclave","ember-city","deep-current","true-detective"]},
+ {name:"Animation",img:"assets/genre-animation.jpg",picks:["wild-robot","inside-out","spider-verse","moana-2","coco","bluey"]},
+ {name:"Crime",img:"assets/genre-crime.jpg",picks:["the-batman","true-detective","succession","slow-horses","dark"]}
+];
 let prefs={highContrast:true,textSize:"Large",reduceClutter:true,clearFocus:true,subtitles:true,audioDescription:true,spokenFeedback:true,voiceControl:true,voiceGuidance:true,language:"English",remote:"Standard Remote",voiceSpeed:"Normal"};
 try{Object.assign(prefs,JSON.parse(localStorage.getItem("clear-prefs")||"{}"))}catch(e){}
 let myList=[]; try{myList=JSON.parse(localStorage.getItem("clear-mylist")||"[]")}catch(e){}
 let currentView="home", previousView="home", currentMovie=byId("last-signal");
 let toastTimer=null,lastInput="remote",currentScale=1,lastOpener=null;
 function announce(msg){const a=$("#srAnnouncer");if(!a)return;a.textContent="";setTimeout(()=>a.textContent=msg,40)}
-function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3200);if(prefs.spokenFeedback&&"speechSynthesis" in window){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(msg))}catch(e){}}}
+function speakEnglish(msg){
+ if(!("speechSynthesis" in window))return;
+ try{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(msg);
+  u.lang="en-GB";u.rate=1;u.pitch=1;
+  const voices=speechSynthesis.getVoices();
+  const voice=voices.find(v=>/^en[-_]GB/i.test(v.lang))||voices.find(v=>/^en[-_]/i.test(v.lang))||voices.find(v=>/^en$/i.test(v.lang));
+  if(voice)u.voice=voice;
+  speechSynthesis.speak(u);
+ }catch(e){}
+}
+if("speechSynthesis" in window){try{speechSynthesis.getVoices();speechSynthesis.addEventListener("voiceschanged",()=>speechSynthesis.getVoices())}catch(e){}}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3200);if(prefs.spokenFeedback)speakEnglish(msg)}
 function saveList(){try{localStorage.setItem("clear-mylist",JSON.stringify(myList))}catch(e){}}
 function cardHTML(m){return `<button class="card" data-movie="${m.id}" aria-label="${m.title}, ${m.badges}"><img src="${m.img}" alt=""><span class="card-title">${m.title}</span><span class="badges">${badgesHTML(m.badges)}</span></button>`}
+function rowCounter(scroller,total){
+ const cards=$$(".card,.genre-wrap",scroller);if(!cards.length)return "1-4 of "+total;
+ const left=scroller.scrollLeft+4;let first=0;
+ cards.forEach((c,i)=>{if(c.offsetLeft+c.offsetWidth<=left+8)first=i+1});
+ first=Math.min(first,Math.max(0,total-4));
+ return (first+1)+"-"+Math.min(first+4,total)+" of "+total;
+}
+function syncRow(row){
+ const scroller=$(".cards",row),total=+row.dataset.total;
+ $(".row-count",row).textContent=rowCounter(scroller,total);
+ const max=scroller.scrollWidth-scroller.clientWidth-4;
+ $(".row-arrow.left",row).disabled=scroller.scrollLeft<=4;
+ $(".row-arrow.right",row).disabled=scroller.scrollLeft>=max;
+}
+function scrollRow(row,dir){
+ const scroller=$(".cards",row);
+ const page=scroller.clientWidth;
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ scroller.scrollBy({left:dir*page,behavior:reduce?"auto":"smooth"});
+ setTimeout(()=>syncRow(row),reduce?30:450);
+}
 function renderRows(){
- $("#rows").innerHTML=ROWS.map(([title,count,ids])=>`<div class="row"><div class="row-head"><h2>${title}</h2><span class="badges-line">${count} ${icon("arrow-right","sm")}</span></div><div class="cards">${
-  ids?ids.map(id=>cardHTML(byId(id))).join(""):GENRES.map(g=>`<div><button class="genre-card" data-genre="${g}" aria-label="Explore ${g}">${g.toUpperCase()}</button><span class="card-title" style="display:block;font-size:26px;margin-top:12px">${g}</span></div>`).join("")
- }</div></div>`).join("");
+ $("#rows").innerHTML=ROWS.map(([title,ids])=>{
+  const total=ids?ids.length:GENRES.length;
+  const items=ids?ids.map(id=>cardHTML(byId(id))).join(""):GENRES.map(g=>`<div class="genre-wrap"><button class="genre-card" data-genre="${g.name}" aria-label="Explore ${g.name}"><img src="${g.img}" alt=""><span>${g.name.toUpperCase()}</span></button><span class="card-title genre-title">${g.name}</span></div>`).join("");
+  return `<div class="row" data-total="${total}"><div class="row-head"><h2>${title}</h2><span class="badges-line"><span class="row-count">1-4 of ${total}</span></span></div><div class="row-wrap"><button class="row-arrow left" data-row-dir="-1" aria-label="Scroll ${title} left" disabled>${icon("chevron-left")}</button><div class="cards" role="group" aria-label="${title}">${items}</div><button class="row-arrow right" data-row-dir="1" aria-label="Scroll ${title} right">${icon("chevron-right")}</button></div></div>`;
+ }).join("");
  $$("[data-movie]",$("#rows")).forEach(b=>b.addEventListener("click",()=>openDetail(byId(b.dataset.movie))));
- $$("[data-genre]").forEach(b=>b.addEventListener("click",()=>showResults(MOVIES.filter(m=>m.genre===b.dataset.genre||(b.dataset.genre==="Terror"&&m.id==="black-mirror")),`"${b.dataset.genre} with audio description."`,b.dataset.genre)));
+ $$("[data-genre]").forEach(b=>b.addEventListener("click",()=>{const g=GENRES.find(x=>x.name===b.dataset.genre);showResults(g.picks.map(byId).filter(Boolean),`"${g.name} with audio description."`,g.name)}));
+ $$("#rows .row").forEach(row=>{
+  const scroller=$(".cards",row);
+  scroller.addEventListener("scroll",()=>syncRow(row),{passive:true});
+  $$(".row-arrow",row).forEach(btn=>btn.addEventListener("click",()=>scrollRow(row,+btn.dataset.rowDir)));
+  $$(".card,.genre-card",row).forEach(card=>card.addEventListener("focus",()=>{
+   card.scrollIntoView({block:"nearest",inline:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+   setTimeout(()=>syncRow(row),350);
+  }));
+  syncRow(row);
+ });
 }
 function renderMyList(){
  const grid=$("#myListGrid");grid.innerHTML=myList.map(id=>byId(id)).filter(Boolean).map(m=>`<div>${cardHTML(m)}<button class="btn ghost" data-remove="${m.id}" style="margin-top:14px">${icon("x")} Remove</button></div>`).join("");
@@ -70,16 +167,16 @@ function showView(name){
  if(name==="voice")startVoiceSimulation();
  if(name!=="playback")pausePlayback();
 }
-function openDetail(m){currentMovie=m;lastOpener=document.activeElement;$("#detailImg").src=m.img;$("#detailImg").alt=m.title+" artwork";$("#detailTitle").textContent=m.title;$("#detailMeta").textContent=m.meta+" - "+m.genre;$("#detailText").textContent=m.text;$("#detailBadges").innerHTML=badgesHTML(m.badges);syncDetailList();$("#detailOverlay").hidden=false;setTimeout(()=>$("#detailPlay").focus(),30)}
+function openDetail(m){currentMovie=m;lastOpener=document.activeElement;$("#detailImg").src=m.img;$("#detailImg").alt=m.title+" artwork";$("#detailTitle").textContent=m.title;$("#detailMeta").textContent=m.meta+" · "+m.genre;$("#detailText").textContent=m.text;$("#detailBadges").innerHTML=badgesHTML(m.badges);syncDetailList();$("#detailOverlay").hidden=false;setTimeout(()=>$("#detailPlay").focus(),30)}
 function syncDetailList(){$("#detailList").innerHTML=myList.includes(currentMovie.id)?icon("x")+" Remove from My List":icon("plus")+" Add to My List"}
 function closeDetail(){$("#detailOverlay").hidden=true;if(lastOpener&&document.contains(lastOpener))lastOpener.focus({preventScroll:true})}
-function playMovie(m){currentMovie=m;$("#playbackTitle").textContent=m.title;$("#playbackMeta").textContent=m.meta;$("#playbackImg").src=m.id==="last-signal"?"assets/playback-bg.jpg":m.img;closeDetail();showView("playback");updatePlaybackUI()}
+function playMovie(m){currentMovie=m;$("#playbackTitle").textContent=m.title;$("#playbackMeta").textContent=m.meta;$("#playbackImg").src=m.id==="last-signal"?"assets/playback-last-signal.jpg":m.img;closeDetail();showView("playback");updatePlaybackUI()}
 /* Results */
 function showResults(list,query,note){
  if(!list.length)list=MOVIES.slice(0,3);
  $("#resultsQuery").textContent=query;$("#resultsCount").textContent=list.length+(list.length===1?" movie found":" movies found");
  $("#resultsNote").innerHTML=(note||"Action")+" &nbsp; "+icon("wave","sm")+" Audio description available on all "+list.length+" movies";
- $("#resultsGrid").innerHTML=list.map((m,i)=>`<button class="result-card" data-result="${m.id}" aria-label="Play ${m.title}">${i===0?'<span class="selected-tag">Selected - OK to play</span>':""}<img src="${m.img}" alt=""><span class="card-title">${m.title}</span><p class="meta">${m.meta}</p><span class="badges">${badgesHTML(m.badges)}</span></button>`).join("");
+ $("#resultsGrid").innerHTML=list.map((m,i)=>`<button class="result-card" data-result="${m.id}" aria-label="Play ${m.title}">${i===0?'<span class="selected-tag">Selected · OK to play</span>':""}<img src="${m.img}" alt=""><span class="card-title">${m.title}</span><p class="meta">${m.meta}</p><span class="badges">${badgesHTML(m.badges)}</span></button>`).join("");
  $$("[data-result]").forEach(b=>{b.addEventListener("click",()=>playMovie(byId(b.dataset.result)));
   const mark=()=>{const tag=$("#resultsGrid .selected-tag");if(tag&&tag.parentElement!==b)b.prepend(tag)};
   b.addEventListener("pointerenter",mark);b.addEventListener("focus",mark)});
@@ -106,11 +203,11 @@ function voiceError(){clearVoiceTimers();setVoiceState("error");$("#transcript")
 /* Playback */
 let playSeconds=32*60+18;const DURATION=118*60;let playing=false,playTimer=null;
 const settings=[
- {id:"subtitles",label:"Subtitles",options:["English - On","Spanish - On","German - On","Off"]},
- {id:"captions",label:"Captions",options:["Sound cues - On","Sound cues - Off"]},
+ {id:"subtitles",label:"Subtitles",options:["English · On","Spanish · On","German · On","Off"]},
+ {id:"captions",label:"Captions",options:["Sound cues · On","Sound cues · Off"]},
  {id:"audio",label:"Audio description",options:["On","Off"]},
  {id:"language",label:"Language",options:["English","Spanish","German","Catalan"]},
- {id:"textsize",label:"Text size",options:["Large - 150%","Standard - 100%","Extra Large - 200%"]}
+ {id:"textsize",label:"Text size",options:["Large · 150%","Standard · 100%","Extra Large · 200%"]}
 ];
 let settingIndex={subtitles:0,captions:0,audio:0,language:0,textsize:0};
 function fmt(s){s=Math.max(0,Math.min(DURATION,s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0")}
@@ -220,6 +317,15 @@ document.addEventListener("keydown",e=>{
    if(currentView==="playback"){pausePlayback();showView("results");return}
    if(currentView!=="home"){clearVoiceTimers();showView("home");return}
  }
+ if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&document.activeElement.closest&&document.activeElement.closest("#rows .cards")){
+   const cards=$$(".card,.genre-card",document.activeElement.closest(".cards"));
+   const i=cards.indexOf(document.activeElement);
+   const next=cards[i+(e.key==="ArrowRight"?1:-1)];
+   e.preventDefault();
+   if(next){next.focus();next.scrollIntoView({block:"nearest",inline:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+   else{const btn=document.activeElement.closest(".row").querySelector(e.key==="ArrowRight"?".row-arrow.right":".row-arrow.left");if(btn&&!btn.disabled)btn.focus()}
+   return;
+ }
  if(!e.key.startsWith("Arrow"))return;
  if(document.activeElement.tagName==="INPUT"&&(e.key==="ArrowLeft"||e.key==="ArrowRight"))return;
  e.preventDefault();
@@ -234,7 +340,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="ArrowDown"&&dy>10){ok=true;primary=dy;secondary=Math.abs(dx)}
   if(e.key==="ArrowUp"&&dy<-10){ok=true;primary=-dy;secondary=Math.abs(dx)}
   if(ok){const score=primary+secondary*2.2;if(score<bestScore){bestScore=score;best=el}}});
- if(best){best.focus();best.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+ if(best){best.focus();best.scrollIntoView({block:"nearest",inline:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
 });
 
 /* Mouse: hover mirrors remote focus, drag to scroll, seek bar */
@@ -319,7 +425,7 @@ function init(){
  });
  $("#voiceErrorBtn").addEventListener("click",()=>{voicePanelTimers.forEach(clearTimeout);setVoicePanel("error")});
  $("#savePrefs").addEventListener("click",()=>{try{localStorage.setItem("clear-prefs",JSON.stringify(prefs))}catch(e){}applyPrefs();toast("Preferences saved")});
- $$("[data-profile]").forEach(b=>b.addEventListener("click",()=>{showView("mylist");toast("Jamie - your saved titles")}));
+ $$("[data-profile]").forEach(b=>b.addEventListener("click",()=>{showView("mylist");toast("Jamie · your saved titles")}));
  const poster=$("#heroPoster");if(poster)poster.addEventListener("click",()=>openDetail(byId("last-signal")));
  $("#detailOverlay").addEventListener("click",e=>{if(e.target.id==="detailOverlay")closeDetail()});
  initMouse();
